@@ -1,0 +1,20 @@
+# Build files
+build/
+
+# Compiled binaries
+*.o
+*.a
+*.so
+*.out
+
+# Executables
+alloc_basic
+allocator_test
+basic
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
