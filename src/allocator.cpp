@@ -18,6 +18,15 @@ void* mem_pool::allocate(size_t b)
     return ptr;
 }
 
+<<<<<<< HEAD
+=======
+void* mem_pool::reset() 
+{
+    used = 0;
+    return pool;
+}
+
+>>>>>>> 4d442c4 (feat: add memory pool reset method)
 mem_pool::~mem_pool()
 {
     delete[] pool;

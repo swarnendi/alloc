@@ -17,4 +17,16 @@ int main()
     // Test 3: Exceeding capacity
     void* third = pool.allocate(60);
     assert(third == nullptr);
+<<<<<<< HEAD
+=======
+
+    // Test 4: Resetting usage
+    pool.reset();
+
+    void* fourth = pool.allocate(100);
+    assert(fourth != nullptr);
+    assert(fourth == first);
+
+    return 0;
+>>>>>>> 4d442c4 (feat: add memory pool reset method)
 }

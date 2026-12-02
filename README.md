@@ -9,6 +9,7 @@ A lightweight C++ memory pool allocator.
 - Contiguous memory pool
 - Bump allocation strategy
 - Allocation bounds checking
+- Memory pool reset and reuse
 - Automatic memory cleanup
 - Lightweight C++ implementation
 
@@ -63,18 +64,32 @@ int main()
     }
 
     std::cout << "Allocation successful\n";
+
+    pool.reset();
+
+    std::cout << "Memory pool reset\n";
 }
 ```
+
+## API Reference
+
+| Method | Description |
+|---|---|
+| `mem_pool(size_t)` | Constructs a memory pool with the specified capacity |
+| `allocate(size_t)` | Allocates memory from the pool |
+| `reset()` | Resets pool usage to zero, allowing memory to be reused |
 
 ## How It Works
 
 `alloc` uses a bump allocation strategy.
 
-A fixed block of memory is allocated when a `mem_pool` object is constructed. Subsequent allocation requests receive portions of that block.
+A fixed block of contiguous memory is allocated when a `mem_pool` object is constructed. Subsequent allocation requests receive portions of that block.
 
 The allocator tracks used capacity and rejects requests that exceed the remaining space.
 
-Memory is released when the pool is destroyed.
+The `reset()` method resets the allocation counter to zero, allowing the entire pool to be reused without allocating another block of memory.
+
+Memory is released automatically when the pool is destroyed.
 
 ## Limitations
 
@@ -86,4 +101,5 @@ Memory is released when the pool is destroyed.
 ## License
 
 This project is licensed under the MIT License.
+
 See [LICENSE](LICENSE) for details.

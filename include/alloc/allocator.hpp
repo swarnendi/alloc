@@ -13,6 +13,10 @@ private:
 public:
     mem_pool(size_t c);
     void* allocate(size_t b);
+<<<<<<< HEAD
+=======
+    void* reset();
+>>>>>>> 4d442c4 (feat: add memory pool reset method)
     ~mem_pool();
 };
 

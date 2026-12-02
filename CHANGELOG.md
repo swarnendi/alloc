@@ -4,6 +4,15 @@ All notable changes to alloc will be documented in this file.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+
+=======
+## [1.1.0] - 2026-12-01
+
+### Added
+- Added `reset()` method to reset memory pool usage.
+- Added support for reusing previously allocated pool memory.
+- Added reset functionality tests.
+
 ## [1.0.0] - 2026-11-30
 
 ### Added
